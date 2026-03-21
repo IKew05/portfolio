@@ -58,8 +58,8 @@ onMounted(async () => {
       <div class="panels-container">
         <!-- Profile Panel -->
         <div class="panel fade-in">
-          <div class="panel-header" style="border-left-color: #3b82f6;">
-            <i class="bi bi-person-vcard-fill" style="color: #3b82f6;"></i>
+          <div class="panel-header">
+            <i class="bi bi-person-vcard-fill"></i>
             <span>ข้อมูลส่วนบุคคล</span>
           </div>
           <div class="panel-body">
@@ -68,9 +68,9 @@ onMounted(async () => {
         </div>
 
         <!-- Courses Panel -->
-        <div class="panel fade-in" style="animation-delay: 0.1s;">
-          <div class="panel-header" style="border-left-color: #10b981;">
-            <i class="bi bi-journal-bookmarks-fill" style="color: #10b981;"></i>
+        <div class="panel courses-panel fade-in" style="animation-delay: 0.1s;">
+          <div class="panel-header">
+            <i class="bi bi-journal-bookmarks-fill"></i>
             <span>รายวิชาและผลการศึกษา</span>
           </div>
           <div class="panel-body p-0">

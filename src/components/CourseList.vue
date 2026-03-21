@@ -73,23 +73,25 @@ const deleteCourse = async (id) => {
 </script>
 
 <template>
-  <div>
+  <div style="display: flex; flex-direction: column; height: 100%;">
     <!-- Toolbar -->
-    <div class="d-flex justify-content-end mb-3">
+    <div class="d-flex justify-content-end mb-3 px-4 pt-4">
       <button class="btn btn-primary btn-sm" @click="openAddModal">
         <i class="bi bi-plus-circle me-1"></i> เพิ่มวิชา
       </button>
     </div>
 
     <!-- ส่วนตารางรายวิชา -->
-    <CourseTable
-      :courses="courses"
-      @edit="openEditModal"
-      @delete="deleteCourse"
-    />
+    <div class="px-4">
+      <CourseTable
+        :courses="courses"
+        @edit="openEditModal"
+        @delete="deleteCourse"
+      />
+    </div>
 
     <!-- ส่วนสรุปเกรดเฉลี่ย -->
-    <GpaSummary :courses="courses" />
+    <GpaSummary :courses="courses" style="margin-top: auto;" />
 
 
     <!-- ส่วนฟอร์มเพิ่ม/แก้ไขวิชา -->

@@ -35,7 +35,7 @@ const gpaLabel = computed(() => {
     <!-- Stat Cards -->
     <div class="stat-grid">
       <div class="stat-card">
-        <div class="stat-icon" style="background:#eff6ff;color:#3b82f6;">
+        <div class="stat-icon">
           <i class="bi bi-journals"></i>
         </div>
         <div class="stat-info">
@@ -44,7 +44,7 @@ const gpaLabel = computed(() => {
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon" style="background:#f0fdf4;color:#10b981;">
+        <div class="stat-icon">
           <i class="bi bi-award"></i>
         </div>
         <div class="stat-info">
@@ -53,7 +53,7 @@ const gpaLabel = computed(() => {
         </div>
       </div>
       <div class="stat-card gpa-card">
-        <div class="stat-icon" :style="`background:${gpaColor}18; color:${gpaColor};`">
+        <div class="stat-icon">
           <i class="bi bi-graph-up-arrow"></i>
         </div>
         <div class="stat-info">

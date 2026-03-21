@@ -17,8 +17,7 @@ watch(() => props.modelValue, (val) => {
 // === Field Config ===
 const fields = [
   { key: 'studentId',      label: 'รหัสนิสิต',          placeholder: 'เช่น 67302xxxxx',            required: true,  col: 6 },
-  { key: 'name',           label: 'ชื่อ-นามสกุล (TH)',   placeholder: 'เช่น นาย สมชาย ใจดี',        required: true,  col: 6 },
-  { key: 'nameEN',         label: 'ชื่อ-นามสกุล (EN)',   placeholder: 'เช่น Mr. Somchai Jaidee',    required: false, col: 6 },
+  { key: 'name',           label: 'ชื่อ-นามสกุล',       placeholder: 'เช่น นาย สมชาย ใจดี',        required: true,  col: 6 },
   { key: 'faculty',        label: 'คณะ',                 placeholder: 'เช่น วิทยาศาสตร์ ศรีราชา',    required: false, col: 6 },
   { key: 'major',          label: 'สาขาวิชา',            placeholder: 'เช่น วิทยาการคอมพิวเตอร์',   required: true,  col: 6 },
   { key: 'previousSchool', label: 'โรงเรียนเดิม',        placeholder: 'เช่น โรงเรียนพานทอง',         required: true,  col: 6 },

@@ -11,8 +11,8 @@ defineEmits(['edit', 'delete'])
 
 <template>
   <div class="table-responsive">
-    <table class="table table-hover table-striped mb-0">
-      <thead class="table-light">
+    <table class="table table-hover mb-0">
+      <thead>
         <tr>
           <th>รหัสวิชา</th>
           <th>ชื่อวิชา</th>
@@ -27,13 +27,7 @@ defineEmits(['edit', 'delete'])
           <td>{{ course.name }}</td>
           <td>{{ course.credits }}</td>
           <td>
-            <span :class="['badge', {
-              'bg-success': course.grade === 'A' || course.grade === 'B+' || course.grade === 'S',
-              'bg-primary': course.grade === 'B' || course.grade === 'C+',
-              'bg-warning text-dark': course.grade === 'C' || course.grade === 'D+' || course.grade === 'I',
-              'bg-danger': course.grade === 'D' || course.grade === 'F',
-              'bg-secondary': course.grade === 'W' || course.grade === 'U'
-            }]">
+            <span :class="['grade-label', `grade-${course.grade.replace('+', 'plus')}`]">
               {{ course.grade }}
             </span>
           </td>

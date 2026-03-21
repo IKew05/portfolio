@@ -7,8 +7,7 @@ const props = defineProps({
 // === Data-driven field config ===
 const fields = [
   { key: 'studentId',      label: 'รหัสนิสิต' },
-  { key: 'name',           label: 'ชื่อ-นามสกุล (TH)' },
-  { key: 'nameEN',         label: 'ชื่อ-นามสกุล (EN)' },
+  { key: 'name',           label: 'ชื่อ-นามสกุล' },
   { key: 'faculty',        label: 'คณะ' },
   { key: 'major',          label: 'สาขาวิชา' },
   { key: 'previousSchool', label: 'โรงเรียนเดิม' },

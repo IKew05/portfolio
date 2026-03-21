@@ -89,19 +89,6 @@ onMounted(() => {
       @cancel="isEditing = false"
     />
 
-    <!-- GPA Only -->
-    <div v-if="courses.length > 0" class="gpa-badge-section mt-4">
-      <div class="gpa-badge" :style="{ borderColor: gpaColor + '40' }">
-        <div class="gpa-icon" :style="{ background: gpaColor + '18', color: gpaColor }">
-          <i class="bi bi-graph-up-arrow"></i>
-        </div>
-        <div class="gpa-info">
-          <span class="gpa-label">เกรดเฉลี่ยสะสม (GPA)</span>
-          <span class="gpa-value" :style="{ color: gpaColor }">{{ gpa }}</span>
-        </div>
-        <span class="gpa-max">/ 4.00</span>
-      </div>
-    </div>
   </div>
 
   <!-- Loading State -->
