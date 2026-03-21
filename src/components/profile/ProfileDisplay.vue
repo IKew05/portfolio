@@ -31,40 +31,4 @@ const fields = [
   </div>
 </template>
 
-<style scoped>
-.profile-display {
-  padding: 4px 0;
-}
-
-.info-row {
-  display: flex;
-  align-items: baseline;
-  padding: 12px 4px;
-  border-bottom: 1px solid #f1f5f9;
-  gap: 20px;
-  transition: background 0.15s;
-}
-
-.info-row:hover {
-  background: #f8fafc;
-  border-radius: 6px;
-}
-
-.info-row.last {
-  border-bottom: none;
-}
-
-.info-label {
-  flex: 0 0 180px;
-  font-size: 0.82rem;
-  color: #64748b;
-  font-weight: 500;
-}
-
-.info-value {
-  flex: 1;
-  font-size: 0.9rem;
-  color: #1e293b;
-  line-height: 1.5;
-}
-</style>
+<style src="../../assets/css/profile.css"></style>
