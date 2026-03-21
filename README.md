@@ -29,6 +29,8 @@ npm install
 
 ```sh
 npm run dev
+npm install json-server
+npx json-server --watch data/db.json
 ```
 
 ### Compile and Minify for Production
