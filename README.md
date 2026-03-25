@@ -48,3 +48,4 @@ npm run build
 หากต้องการปรับแต่งการทำงานของ Vite สามารถดูเอกสารอ้างอิงได้ที่ [Vite Configuration Reference](https://vite.dev/config/)
 
 ---
+"# JS" 
