@@ -1,31 +1,135 @@
 /* ==========================================================================
-   Profile Section Styles (DARK THEME)
+   Profile Section Styles (SPACE CAT VIBE 🐾🛸)
    ========================================================================== */
 
-/* --- ProfileSection.vue --- */
-.profile-section { animation: fadeInProfile 0.3s ease; }
-@keyframes fadeInProfile { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+/* --- ProfileSection.vue (หน้าต่างกัปตัน) --- */
+.profile-section { 
+    animation: beamUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    position: relative;
+}
 
-/* --- ProfileDisplay.vue --- */
-.profile-display { padding: 4px 0; }
-.info-row { display: flex; align-items: baseline; padding: 12px 12px; border-bottom: 1px solid #334155; gap: 20px; transition: background 0.15s; }
-.info-row:hover { background: #334155; border-radius: 6px; }
-.info-row.last { border-bottom: none; }
-.info-label { flex: 0 0 180px; font-size: 0.82rem; color: #94a3b8; font-weight: 500; }
-.info-value { flex: 1; font-size: 0.9rem; color: #f1f5f9; line-height: 1.5; }
+/* เอฟเฟกต์ลำแสงวาร์ปตอนเปิดหน้า Profile */
+@keyframes beamUp { 
+    from { opacity: 0; transform: translateY(20px) scale(0.95); filter: brightness(2); } 
+    to { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); } 
+}
 
-/* --- ProfileForm.vue --- */
-.profile-form { animation: fadeInSimple 0.2s ease; }
-.form-label { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+/* --- ProfileDisplay.vue (แผงข้อมูลโฮโลแกรม) --- */
+.profile-display { padding: 10px 0; }
+
+.info-row { 
+    display: flex; 
+    align-items: center; 
+    padding: 15px 18px; 
+    border-bottom: 1px solid rgba(1, 205, 254, 0.1); /* ขอบฟ้า Cyan จางๆ */
+    gap: 20px; 
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* เอฟเฟกต์ Scan เมื่อ Hover ข้อมูล */
+.info-row:hover { 
+    background: rgba(185, 103, 255, 0.08); 
+    padding-left: 25px; /* ขยับเล็กน้อยเหมือนโดนเลือก */
+    box-shadow: inset 4px 0 0 #ff71ce; /* ขีดสีชมพูนีออนด้านหน้า */
+}
+
+/* เพิ่มไอคอนอุ้งเท้าแมวแบบจางๆ เป็นพื้นหลังเมื่อ Hover */
+.info-row:hover::after {
+    content: "🐾";
+    position: absolute;
+    right: 20px;
+    font-size: 1.2rem;
+    opacity: 0.2;
+    transform: rotate(15deg);
+}
+
+.info-label { 
+    flex: 0 0 160px; 
+    font-size: 0.85rem; 
+    color: #01cdfe; /* สีฟ้าไอพ่น */
+    font-weight: 600; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-value { 
+    flex: 1; 
+    font-size: 0.95rem; 
+    color: #f8fafc; 
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* --- ProfileForm.vue (หน้าจออินพุตยานอวกาศ) --- */
+.form-label { 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    color: #b967ff; 
+    margin-bottom: 8px; 
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* เติมหูแมวเล็กๆ หน้า Label */
+.form-label::before {
+    content: "🐱";
+    font-size: 0.9rem;
+}
+
 .form-control, .form-select {
-  background-color: #0f172a; color: #f1f5f9; border-radius: 8px; border: 1px solid #334155; font-size: 0.88rem; padding: 8px 12px; transition: border-color 0.15s, box-shadow 0.15s;
+    background-color: rgba(2, 6, 23, 0.8); 
+    color: #05ffa1; /* ตัวหนังสือสีเขียวนีออนเหมือนคอมพิวเตอร์สมัยก่อน */
+    border-radius: 12px; 
+    border: 1px solid rgba(1, 205, 254, 0.4); 
+    font-size: 0.9rem; 
+    padding: 10px 15px; 
+    transition: all 0.2s;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
 }
+
 .form-control:focus, .form-select:focus {
-  background-color: #0f172a; color: #f1f5f9; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    border-color: #ff71ce; 
+    box-shadow: 0 0 15px rgba(255, 113, 206, 0.4);
+    outline: none;
+    background-color: rgba(15, 23, 42, 0.95);
 }
-/* override placeholder color */
-.form-control::placeholder { color: #475569; }
-.img-preview { margin-top: 10px; text-align: center; }
-.img-preview img { max-height: 90px; border-radius: 8px; border: 1px solid #334155; }
-.form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid #334155; }
-@keyframes fadeInSimple { from { opacity: 0; } to { opacity: 1; } }
+
+/* รูป Preview (กรอบโฮโลแกรม) */
+.img-preview { 
+    margin: 20px 0; 
+    position: relative;
+    display: inline-block;
+}
+
+.img-preview img { 
+    max-height: 110px; 
+    border-radius: 15px; 
+    border: 2px solid #01cdfe; 
+    padding: 5px;
+    background: rgba(1, 205, 254, 0.1);
+    box-shadow: 0 0 20px rgba(1, 205, 254, 0.3);
+    animation: hologramPulse 2s infinite ease-in-out;
+}
+
+@keyframes hologramPulse {
+    0%, 100% { filter: drop-shadow(0 0 5px #01cdfe) opacity(0.9); }
+    50% { filter: drop-shadow(0 0 15px #01cdfe) opacity(1); }
+}
+
+/* ปุ่ม Action */
+.form-actions { 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 12px; 
+    margin-top: 20px; 
+    padding-top: 20px; 
+    border-top: 1px dashed rgba(185, 103, 255, 0.3); 
+}
+
+/* แต่ง Placeholder ให้ดูเป็นอวกาศ */
+.form-control::placeholder { 
+    color: rgba(148, 163, 184, 0.5); 
+    font-style: italic;
+}
