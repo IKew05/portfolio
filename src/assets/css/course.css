@@ -1,173 +1,62 @@
-/* ==========================================================================
-   Course Section Styles (SPACE CAT EVO 🐾🚀)
-   ========================================================================== */
+/* ── course.css — shared global styles (Space Cat) ──
+   Scoped styles อยู่ใน CourseTable.vue / CourseForm.vue / GpaSummary.vue แล้ว
+   ไฟล์นี้เก็บแค่ class ที่ใช้ข้าม component หรือ override global
+*/
 
-/* --- Layout & Background (ลึกระดับกาแล็กซี่) --- */
-.courses-panel { 
-    min-height: 600px; 
-    display: flex; 
-    flex-direction: column;
-    /* พื้นหลังไล่เฉด 3 ชั้นเพื่อมิติกาแล็กซี่ */
-    background: 
-        radial-gradient(circle at 80% 20%, rgba(255, 113, 206, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 20% 80%, rgba(1, 205, 254, 0.1) 0%, transparent 40%),
-        linear-gradient(135deg, #020617 0%, #0f172a 100%);
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(185, 103, 255, 0.2);
-    border-radius: 16px;
-}
-
-/* สร้างฝนดาวระยิบระยับด้วย Box-shadow (ไม่ต้องใช้รูป) */
-.courses-panel::before {
-    content: "";
-    position: absolute;
-    width: 2px; height: 2px;
-    background: white;
-    border-radius: 50%;
-    /* สุ่มตำแหน่งดาว */
-    box-shadow: 
-        100px 200px #fff, 400px 500px #fff, 700px 150px #fff, 
-        200px 800px #fff, 900px 400px #fff, 350px 50px rgba(255,255,255,0.5);
-    animation: spaceStars 10s linear infinite;
-    opacity: 0.5;
-}
-
-/* --- GpaSummary.vue (แผงควบคุมกระจก) --- */
-.gpa-wrap { 
-    padding: 24px 20px; 
-    background: rgba(15, 23, 42, 0.8); 
-    backdrop-filter: blur(12px); /* เอฟเฟกต์กระจกฝ้า */
-    border-top: 1px solid rgba(255, 113, 206, 0.5);
-    margin-top: auto;
-    border-radius: 30px 30px 0 0;
-    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.5);
-}
-
-.stat-grid { display: flex; gap: 16px; margin-bottom: 24px; }
-
-/* การ์ดสถิติ (หูแมวแบบ Minimal) */
-.stat-card {
-    flex: 1; 
-    display: flex; 
-    flex-direction: column;
-    align-items: center; 
-    padding: 16px 12px; 
-    background: rgba(30, 41, 59, 0.4); 
-    border: 1px solid rgba(185, 103, 255, 0.3); 
-    border-radius: 20px; 
-    position: relative;
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-/* หูแมวที่ดูพรีเมียมขึ้น */
-.stat-card::before, .stat-card::after {
-    content: "";
-    position: absolute;
-    top: -10px;
-    width: 20px;
-    height: 18px;
-    background: inherit; /* ใช้สีเดียวกับการ์ด */
-    border-top: 1px solid rgba(185, 103, 255, 0.5);
-    z-index: -1;
-}
-.stat-card::before { left: 15%; border-left: 1px solid rgba(185, 103, 255, 0.5); border-radius: 5px 0 0 0; transform: skewY(-30deg); }
-.stat-card::after { right: 15%; border-right: 1px solid rgba(185, 103, 255, 0.5); border-radius: 0 5px 0 0; transform: skewY(30deg); }
-
-.stat-card:hover { 
-    transform: translateY(-10px);
-    background: rgba(185, 103, 255, 0.1);
-    border-color: #ff71ce;
-    box-shadow: 0 10px 20px rgba(255, 113, 206, 0.2);
-}
-
-.stat-icon { 
-    width: 48px; height: 48px; 
-    background: linear-gradient(135deg, #01cdfe, #b967ff) !important;
-    color: white;
-    border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.25rem;
-    margin-bottom: 8px;
-    box-shadow: 0 4px 12px rgba(185, 103, 255, 0.4);
-}
-
-/* GPA Bar (ดาวตก) */
-.gpa-bar-track { 
-    height: 14px; 
-    background: rgba(2, 6, 23, 0.6); 
-    border-radius: 20px;
-    padding: 2px;
-    border: 1px solid rgba(1, 205, 254, 0.2);
-}
-
-.gpa-bar-fill { 
-    height: 100%;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #b967ff, #ff71ce, #01cdfe);
-    box-shadow: 0 0 15px rgba(1, 205, 254, 0.6);
-    position: relative;
-    transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1); /* แอนิเมชันแบบเด้ง */
-}
-
-/* อุ้งเท้าแมวที่เคลื่อนที่ตาม Progress */
-.gpa-bar-fill::after {
-    content: "🐾";
-    position: absolute;
-    right: -10px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 16px;
-    filter: drop-shadow(0 0 5px #01cdfe);
-}
-
-/* --- CourseForm.vue (ห้องควบคุมยาน) --- */
-.modal-box {
-    background: rgba(10, 15, 30, 0.95);
-    border: 2px solid #01cdfe;
-    border-radius: 24px;
-    box-shadow: 0 0 50px rgba(1, 205, 254, 0.2), inset 0 0 20px rgba(1, 205, 254, 0.1);
-}
-
-.modal-head {
-    border-bottom: 1px solid rgba(1, 205, 254, 0.3);
-    padding: 20px;
-    background: rgba(1, 205, 254, 0.05);
-}
-
-.modal-title {
-    color: #01cdfe;
-    letter-spacing: 1px;
-    font-weight: 700;
-}
-
-/* Grade Labels (นีออนแยกสีตามความโหด) */
+/* Grade Labels (ใช้ใน CourseTable) */
 .grade-label {
-    padding: 4px 12px;
-    border-radius: 8px;
-    font-weight: 700;
-    border: 1px solid transparent;
-    text-shadow: 0 0 8px currentColor;
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  text-shadow: 0 0 8px currentColor;
+  transition: all 0.25s ease;
+}
+.grade-label:hover { transform: scale(1.08); }
+
+.grade-S, .grade-A   { color: #05ffa1; background: rgba(5,   255, 161, 0.1); border-color: #05ffa1; }
+.grade-Bplus, .grade-B { color: #01cdfe; background: rgba(1,   205, 254, 0.1); border-color: #01cdfe; }
+.grade-Cplus, .grade-C { color: #fffb1f; background: rgba(255, 251, 31,  0.1); border-color: #fffb1f; }
+.grade-Dplus, .grade-D { color: #ff9f43; background: rgba(255, 159, 67,  0.1); border-color: #ff9f43; }
+.grade-F {
+  color: #ff4f81;
+  background: rgba(255, 79, 129, 0.1);
+  border-color: #ff4f81;
+  animation: blinkF 1.2s ease-in-out infinite;
 }
 
-.grade-A, .grade-S { color: #05ffa1; background: rgba(5, 255, 161, 0.1); border-color: #05ffa1; }
-.grade-B, .grade-Bplus { color: #01cdfe; background: rgba(1, 205, 254, 0.1); border-color: #01cdfe; }
-.grade-C, .grade-Cplus { color: #fffb1f; background: rgba(255, 251, 31, 0.1); border-color: #fffb1f; }
-.grade-F { color: #ff4f81; background: rgba(255, 79, 129, 0.1); border-color: #ff4f81; animation: blink 1s infinite; }
-
-/* Animations */
-@keyframes spaceStars {
-    from { transform: translateY(0); }
-    to { transform: translateY(-200px); }
+@keyframes blinkF {
+  50% { opacity: 0.55; box-shadow: 0 0 18px #ff4f81; }
 }
 
-@keyframes blink {
-    50% { opacity: 0.5; box-shadow: 0 0 20px #ff4f81; }
+/* Courses panel background (ถูกใช้ใน App.vue class="panel courses-panel") */
+.courses-panel {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 113, 206, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(1, 205, 254, 0.07) 0%, transparent 40%),
+    linear-gradient(135deg, #020617 0%, #0f172a 100%);
+  position: relative;
+  overflow: hidden;
 }
 
-/* Scrollbar (ไอพ่นสี Cyan) */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(#01cdfe, #b967ff);
-    border-radius: 10px;
+/* ดาวพื้นหลัง */
+.courses-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 40% 55%, rgba(255,255,255,0.35), transparent),
+    radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 85% 75%, rgba(255,255,255,0.25), transparent),
+    radial-gradient(1.5px 1.5px at 55% 10%, rgba(255,113,206,0.4), transparent);
+  pointer-events: none;
+  animation: starsDrift 18s linear infinite;
+}
+
+@keyframes starsDrift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-30px); }
 }

@@ -14,10 +14,8 @@ const props = defineProps({
 
 const emit = defineEmits(['save', 'cancel'])
 
-// สร้างสำเนาข้อมูลเพื่อไม่ให้กระทบข้อมูลหลักจนกว่าจะกดบันทึก
 const formData = ref({ ...props.modelValue })
 
-// คอยดูว่าถ้ามีการเปลี่ยน Props (เช่น กดแก้ไขวิชาอื่น) ให้รีเฟรชค่าในฟอร์ม
 watch(() => props.modelValue, (val) => {
   formData.value = { ...val }
 }, { deep: true })
@@ -28,215 +26,268 @@ const onSave = () => {
 </script>
 
 <template>
-  <div class="modal-overlay" @click.self="$emit('cancel')">
-    <div class="modal-box shadow-lg">
-      
-      <div class="modal-head">
-        <h5 class="modal-title">
-          <i class="bi bi-rocket-takeoff me-2"></i>
-          {{ isEditing ? 'แก้ไขวิชา' : 'เพิ่มวิชาใหม่' }}
-        </h5>
-        <button type="button" class="btn-close" @click="$emit('cancel')" aria-label="Close"></button>
-      </div>
+  <Teleport to="body">
+    <div class="modal-overlay" @click.self="$emit('cancel')">
+      <div class="modal-box">
 
-      <form @submit.prevent="onSave">
-        <div class="modal-body">
-          <div class="mb-4">
-            <label class="form-label">
-              <span class="me-1">🐾</span> รหัสวิชา (Course Code)
-            </label>
-            <input 
-              type="text" 
-              class="form-control space-input" 
-              v-model="formData.code" 
-              required 
-              placeholder="เช่น 01xxxxx"
-            >
-          </div>
+        <div class="modal-head">
+          <h5 class="modal-title">
+            <i class="bi bi-rocket-takeoff me-2"></i>
+            {{ isEditing ? 'แก้ไขวิชา' : 'เพิ่มวิชาใหม่' }}
+          </h5>
+          <button type="button" class="btn-close-custom" @click="$emit('cancel')" aria-label="Close">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
 
-          <div class="mb-4">
-            <label class="form-label">
-              <span class="me-1">🐾</span> ชื่อวิชา (Course Name)
-            </label>
-            <input 
-              type="text" 
-              class="form-control space-input" 
-              v-model="formData.name" 
-              required 
-              placeholder="เช่น Introduction to Computer Science"
-            >
-          </div>
+        <form @submit.prevent="onSave">
+          <div class="modal-body">
 
-          <div class="row">
-            <div class="col-6 mb-3">
-              <label class="form-label">
-                <span class="me-1">🐾</span> หน่วยกิต
-              </label>
-              <input 
-                type="number" 
-                class="form-control space-input" 
-                v-model="formData.credits" 
-                min="1" max="6" 
+            <div class="form-group">
+              <label class="form-label">🐾 รหัสวิชา (Course Code)</label>
+              <input
+                type="text"
+                class="space-input"
+                v-model="formData.code"
                 required
+                placeholder="เช่น 01xxxxx"
               >
             </div>
-            <div class="col-6 mb-3">
-              <label class="form-label">
-                <span class="me-1">🐾</span> เกรด (Grade)
-              </label>
-              <select class="form-select space-select" v-model="formData.grade" required>
-                <option value="A">A</option>
-                <option value="B+">B+</option>
-                <option value="B">B</option>
-                <option value="C+">C+</option>
-                <option value="C">C</option>
-                <option value="D+">D+</option>
-                <option value="D">D</option>
-                <option value="F">F</option>
-                <option value="I">I</option>
-                <option value="W">W</option>
-                <option value="S">S</option>
-                <option value="U">U</option>
-              </select>
-            </div>
-          </div>
-        </div>
 
-        <div class="modal-foot">
-          <button type="button" class="btn btn-outline-light btn-sm px-4" @click="$emit('cancel')">
-            ยกเลิก
-          </button>
-          <button type="submit" class="btn btn-galactic px-4">
-            <i class="bi bi-cloud-arrow-up-fill me-1"></i> บันทึกข้อมูล
-          </button>
-        </div>
-      </form>
+            <div class="form-group">
+              <label class="form-label">🐾 ชื่อวิชา (Course Name)</label>
+              <input
+                type="text"
+                class="space-input"
+                v-model="formData.name"
+                required
+                placeholder="เช่น Introduction to Computer Science"
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">🐾 หน่วยกิต</label>
+                <input
+                  type="number"
+                  class="space-input"
+                  v-model="formData.credits"
+                  min="1" max="6"
+                  required
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">🐾 เกรด (Grade)</label>
+                <select class="space-input" v-model="formData.grade" required>
+                  <option value="A">A</option>
+                  <option value="B+">B+</option>
+                  <option value="B">B</option>
+                  <option value="C+">C+</option>
+                  <option value="C">C</option>
+                  <option value="D+">D+</option>
+                  <option value="D">D</option>
+                  <option value="F">F</option>
+                  <option value="I">I</option>
+                  <option value="W">W</option>
+                  <option value="S">S</option>
+                  <option value="U">U</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="modal-foot">
+            <button type="button" class="btn-ghost" @click="$emit('cancel')">
+              ยกเลิก
+            </button>
+            <button type="submit" class="btn-galactic">
+              <i class="bi bi-cloud-arrow-up-fill me-1"></i> บันทึกข้อมูล
+            </button>
+          </div>
+        </form>
+
+      </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <style scoped>
-/* ดึงไฟล์ CSS หลักมาใช้ร่วมด้วย */
-@import "../../assets/css/course.css";
+/* ─────────────────────────────────────────────
+   CourseForm.vue — Modal (Space Cat)
+   ใช้ตัวแปรจาก main.css ผ่าน :root
+   ไม่ import course.css ซ้ำ เพื่อกัน conflict
+───────────────────────────────────────────── */
 
-/* --- สไตล์หน้าต่างป๊อปอัพ (Space Cat Modal) --- */
-
+/* ── Overlay ── */
 .modal-overlay {
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(2, 6, 23, 0.85); /* มืดแบบอวกาศ */
-  backdrop-filter: blur(10px); /* เอฟเฟกต์กระจกฝ้า */
+  inset: 0;                          /* แทน top/left/width/height */
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1060;
 }
 
+/* ── Box ── */
 .modal-box {
   width: 92%;
-  max-width: 450px; /* ย่อขนาดให้กะทัดรัด */
-  background: #0f172a; /* สีพื้นหลังห้องควบคุมยาน */
-  border: 2px solid #01cdfe; /* ขอบสีฟ้า Cyan */
-  border-radius: 24px;
+  max-width: 460px;
+  background: #0f172a;
+  border: 1.5px solid #01cdfe;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 0 40px rgba(1, 205, 254, 0.25);
-  animation: catJump 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 0 40px rgba(1, 205, 254, 0.2),
+              inset 0 0 20px rgba(1, 205, 254, 0.04);
+  animation: catJump 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
 
 @keyframes catJump {
-  from { opacity: 0; transform: translateY(40px) scale(0.9); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(36px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
 }
 
+/* ── Header ── */
 .modal-head {
-  padding: 18px 24px;
+  padding: 18px 22px;
   background: rgba(1, 205, 254, 0.05);
-  border-bottom: 1px solid rgba(1, 205, 254, 0.2);
+  border-bottom: 1px solid rgba(1, 205, 254, 0.18);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .modal-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #01cdfe;
   margin: 0;
-  text-shadow: 0 0 10px rgba(1, 205, 254, 0.4);
+  letter-spacing: 0.5px;
 }
 
-.btn-close {
-  filter: invert(1) grayscale(100%) brightness(200%); /* ปรับปุ่ม X ให้ขาวสว่าง */
+.btn-close-custom {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.8rem;
+}
+.btn-close-custom:hover {
+  border-color: #ff71ce;
+  color: #ff71ce;
 }
 
+/* ── Body ── */
 .modal-body {
-  padding: 24px;
+  padding: 22px 22px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ── Label ── */
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b967ff;
+  margin-bottom: 7px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Input & Select (รวม class เดียว ไม่ใช้ !important) ── */
+.space-input {
+  width: 100%;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(1, 205, 254, 0.3);
+  border-radius: 12px;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  font-family: 'Sarabun', sans-serif;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.space-input::placeholder {
+  color: rgba(241, 245, 249, 0.25);
+  font-style: italic;
+}
+
+.space-input:focus {
+  border-color: #ff71ce;
+  box-shadow: 0 0 0 3px rgba(255, 113, 206, 0.15);
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Dropdown options (สีพื้นหลังตอนเปิด native select) */
+.space-input option {
+  background: #1a1b3a;
+  color: #f1f5f9;
+  padding: 8px;
+}
+
+/* ── Footer ── */
 .modal-foot {
-  padding: 16px 24px;
-  background: rgba(15, 23, 42, 0.8);
+  padding: 16px 22px;
+  background: rgba(15, 23, 42, 0.85);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* --- ส่วนของ Input & Select (แก้ปัญหาตัวหนังสือมองไม่เห็น) --- */
-
-.form-label {
-  color: #b967ff; /* สีม่วงนีออน */
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.space-input, .space-select {
-  background-color: rgba(2, 6, 23, 0.7) !important;
-  border: 1px solid rgba(1, 205, 254, 0.3) !important;
-  color: #ffffff !important; /* บังคับตัวหนังสือสีขาว */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
-  padding: 10px 15px;
-  transition: all 0.2s;
+  color: rgba(241, 245, 249, 0.7);
+  padding: 9px 22px;
+  font-size: 0.88rem;
+  font-family: 'Sarabun', sans-serif;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-ghost:hover {
+  border-color: #01cdfe;
+  color: #01cdfe;
 }
 
-.space-input:focus, .space-select:focus {
-  border-color: #ff71ce !important; /* ขอบชมพูตอนคลิก */
-  box-shadow: 0 0 12px rgba(255, 113, 206, 0.4) !important;
-  background-color: #0f172a !important;
-}
-
-/* แก้ไข Dropdown Options ให้มองเห็นชัดเจน */
-.space-select option {
-  background-color: #1a1b3a !important; /* พื้นหลังสีเข้ม */
-  color: #ffffff !important; /* ตัวหนังสือสีขาว */
-  padding: 10px;
-}
-
-/* ปุ่มบันทึกแบบ Galactic */
 .btn-galactic {
-  background: linear-gradient(135deg, #01cdfe, #b967ff) !important;
-  border: none !important;
-  color: white !important;
-  font-weight: 600;
+  background: linear-gradient(135deg, #01cdfe, #b967ff);
+  border: none;
   border-radius: 12px;
-  transition: all 0.3s;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-family: 'Sarabun', sans-serif;
+  padding: 9px 22px;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 14px rgba(185, 103, 255, 0.3);
 }
-
 .btn-galactic:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(185, 103, 255, 0.5);
-}
-
-.btn-outline-light {
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.2);
-}
-
-/* ปรับสี Placeholder */
-::placeholder {
-  color: rgba(255, 255, 255, 0.2) !important;
-  font-size: 0.85rem;
+  box-shadow: 0 6px 20px rgba(185, 103, 255, 0.5);
 }
 </style>

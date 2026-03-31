@@ -14,15 +14,6 @@ const totalCredits = computed(() => creditCourses.value.reduce((s, c) => s + Num
 const totalGradePoints = computed(() => creditCourses.value.reduce((s, c) => s + gradePoints[c.grade] * Number(c.credits), 0))
 const gpa = computed(() => totalCredits.value === 0 ? '0.00' : (totalGradePoints.value / totalCredits.value).toFixed(2))
 
-const gpaColor = computed(() => {
-  const g = parseFloat(gpa.value)
-  if (g >= 3.5) return '#10b981'
-  if (g >= 3.0) return '#3b82f6'
-  if (g >= 2.5) return '#06b6d4'
-  if (g >= 2.0) return '#f59e0b'
-  return '#ef4444'
-})
-
 // === Emits ===
 const emit = defineEmits(['update'])
 
@@ -62,7 +53,6 @@ const saveProfile = async (formData) => {
   }
 }
 
-// === Lifecycle ===
 onMounted(() => {
   fetchProfile()
   fetchCourses()
@@ -70,35 +60,65 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="profile" class="profile-section">
-    <!-- Toolbar -->
-    <div v-if="!isEditing" class="d-flex justify-content-end mb-4">
-      <button class="btn btn-outline-primary btn-sm" @click="isEditing = true">
-        <i class="bi bi-pencil me-1"></i> แก้ไขข้อมูล
+  <div v-if="profile" class="profile-section space-card">
+    <div v-if="!isEditing" class="d-flex justify-content-end mb-3">
+      <button class="btn btn-neon-command" @click="isEditing = true">
+        <i class="bi bi-pencil-square me-2"></i>แก้ไขข้อมูลส่วนบุคคล
       </button>
     </div>
 
-    <!-- Display Mode -->
-    <ProfileDisplay v-if="!isEditing" :profile="profile" />
-
-    <!-- Edit Mode -->
-    <ProfileForm
-      v-else
-      :model-value="profile"
-      @save="saveProfile"
-      @cancel="isEditing = false"
-    />
-
+    <transition name="warp" mode="out-in">
+      <ProfileDisplay v-if="!isEditing" :profile="profile" />
+      <ProfileForm
+        v-else
+        :model-value="profile"
+        @save="saveProfile"
+        @cancel="isEditing = false"
+      />
+    </transition>
   </div>
 
-  <!-- Loading State -->
-  <div v-else class="text-center py-5">
-    <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
-    </div>
+  <div v-else class="space-loader text-center py-5">
+    <div class="spinner-galactic"></div>
+    <p class="loading-text">ACCESSING DATABASE...</p>
   </div>
-
 </template>
 
+<style scoped>
+@import "../assets/css/profile.css";
 
-<style src="../assets/css/profile.css"></style>
+/* --- ปรับแต่งปุ่มแก้ไขให้นีออนชัดเจน --- */
+.btn-neon-command {
+  background: rgba(1, 205, 254, 0.1);
+  border: 2px solid #01cdfe; /* กรอบสีฟ้า Cyan ชัดเจน */
+  color: #ffffff; /* ตัวหนังสือขาวชัด */
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(1, 205, 254, 0.3), inset 0 0 5px rgba(1, 205, 254, 0.2);
+}
+
+.btn-neon-command:hover {
+  background: #01cdfe;
+  color: #020617; /* สลับสีให้เด่นตอน Hover */
+  box-shadow: 0 0 25px #01cdfe;
+  transform: translateY(-2px);
+}
+
+.space-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(1, 205, 254, 0.2);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+}
+
+/* Warp Transition */
+.warp-enter-active, .warp-leave-active { transition: all 0.3s; }
+.warp-enter-from { opacity: 0; transform: scale(0.98); }
+.warp-leave-to { opacity: 0; transform: scale(1.02); }
+</style>

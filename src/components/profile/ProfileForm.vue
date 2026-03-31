@@ -16,11 +16,14 @@ watch(() => props.modelValue, (val) => {
 
 // === Field Config ===
 const fields = [
-  { key: 'studentId',      label: 'รหัสนิสิต',          placeholder: 'เช่น 67302xxxxx',            required: true,  col: 6 },
-  { key: 'name',           label: 'ชื่อ-นามสกุล',       placeholder: 'เช่น นาย สมชาย ใจดี',        required: true,  col: 6 },
-  { key: 'faculty',        label: 'คณะ',                 placeholder: 'เช่น วิทยาศาสตร์ ศรีราชา',    required: false, col: 6 },
-  { key: 'major',          label: 'สาขาวิชา',            placeholder: 'เช่น วิทยาการคอมพิวเตอร์',   required: true,  col: 6 },
-  { key: 'previousSchool', label: 'โรงเรียนเดิม',        placeholder: 'เช่น โรงเรียนพานทอง',         required: true,  col: 6 },
+  { key: 'studentId',      label: 'รหัสนิสิต',               type: 'text',  placeholder: 'เช่น 67302xxxxx',              required: true,  col: 6 },
+  { key: 'name',           label: 'ชื่อ-นามสกุล (ไทย)',      type: 'text',  placeholder: 'เช่น นาย สมชาย ใจดี',          required: true,  col: 6 },
+  { key: 'nameEN',         label: 'ชื่อ-นามสกุล (EN)',       type: 'text',  placeholder: 'เช่น Mr. Somchai Jaidee',       required: false, col: 6 },
+  { key: 'faculty',        label: 'คณะ',                      type: 'text',  placeholder: 'เช่น วิทยาศาสตร์ ศรีราชา',     required: false, col: 6 },
+  { key: 'major',          label: 'สาขาวิชา',                 type: 'text',  placeholder: 'เช่น วิทยาการคอมพิวเตอร์',     required: true,  col: 6 },
+  { key: 'previousSchool', label: 'โรงเรียนเดิม',             type: 'text',  placeholder: 'เช่น โรงเรียนพานทอง',           required: true,  col: 6 },
+  { key: 'email',          label: 'อีเมล',                    type: 'email', placeholder: 'เช่น example@email.com',        required: false, col: 6 },
+  { key: 'phone',          label: 'เบอร์โทรศัพท์',            type: 'tel',   placeholder: 'เช่น 08x-xxx-xxxx',             required: false, col: 6 },
 ]
 
 // === Image Upload ===
@@ -80,8 +83,8 @@ const onSave = () => emit('save', { ...formData.value })
 
     <!-- Actions -->
     <div class="form-actions">
-      <button type="button" class="btn btn-secondary" @click="$emit('cancel')">ยกเลิก</button>
-      <button type="submit" class="btn btn-success">
+      <button type="button" class="btn-ghost" @click="$emit('cancel')">ยกเลิก</button>
+      <button type="submit" class="btn-galactic">
         <i class="bi bi-save me-1"></i>บันทึก
       </button>
     </div>

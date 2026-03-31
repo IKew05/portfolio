@@ -76,7 +76,7 @@ const deleteCourse = async (id) => {
   <div style="display: flex; flex-direction: column; height: 100%;">
     <!-- Toolbar -->
     <div class="d-flex justify-content-end mb-3 px-4 pt-4">
-      <button class="btn btn-primary btn-sm" @click="openAddModal">
+      <button class="btn-galactic" @click="openAddModal">
         <i class="bi bi-plus-circle me-1"></i> เพิ่มวิชา
       </button>
     </div>

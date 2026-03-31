@@ -1,159 +1,346 @@
 @import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ── CSS Custom Properties (แก้ที่นี่ที่เดียว ใช้ทั้งโปรเจกต์) ── */
+:root {
+  --sc-bg:          #050814;
+  --sc-surface:     rgba(15, 23, 42, 0.85);
+  --sc-cyan:        #01cdfe;
+  --sc-pink:        #ff71ce;
+  --sc-purple:      #b967ff;
+  --sc-green:       #05ffa1;
+  --sc-yellow:      #fffb1f;
+  --sc-red:         #ff4f81;
+  --sc-text:        #e2e8f0;
+  --sc-muted:       #94a3b8;
 
+  --sc-border-cyan:   rgba(1, 205, 254, 0.3);
+  --sc-border-pink:   rgba(255, 113, 206, 0.4);
+  --sc-border-purple: rgba(185, 103, 255, 0.3);
+
+  --sc-transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body / Background ── */
 body {
-  background-color: #050814;
-  /* พื้นหลังทางช้างเผือกและฝุ่นอวกาศสีม่วง */
-  background-image: 
+  background-color: var(--sc-bg);
+  background-image:
     radial-gradient(circle at 20% 30%, rgba(185, 103, 255, 0.05) 0%, transparent 40%),
     radial-gradient(circle at 80% 70%, rgba(1, 205, 254, 0.05) 0%, transparent 40%),
-    radial-gradient(1px 1px at 25px 35px, #fff, rgba(0,0,0,0)),
-    radial-gradient(1.5px 1.5px at 50px 80px, #ff71ce, rgba(0,0,0,0)),
-    radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
-    radial-gradient(2px 2px at 150px 120px, #b967ff, rgba(0,0,0,0));
+    radial-gradient(1px   1px   at 25px  35px,  #fff,     rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 50px  80px,  #ff71ce,  rgba(0,0,0,0)),
+    radial-gradient(1px   1px   at 90px  40px,  #fff,     rgba(0,0,0,0)),
+    radial-gradient(2px   2px   at 150px 120px, #b967ff,  rgba(0,0,0,0));
   background-size: 300px 300px;
   background-attachment: fixed;
   font-family: 'Sarabun', sans-serif;
-  color: #e2e8f0;
+  color: var(--sc-text);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* ─── BANNER (The Galaxy Bridge) ───────────────────────── */
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 8px; }
+::-webkit-scrollbar-track { background: var(--sc-bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--sc-cyan), var(--sc-purple));
+  border-radius: 10px;
+  border: 2px solid var(--sc-bg);
+}
+
+/* ─────────────────────────────────────────────
+   BANNER (The Galaxy Bridge)
+───────────────────────────────────────────── */
 .top-banner {
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(15px);
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   position: relative;
   overflow: hidden;
-  padding: 50px 32px;
-  border-bottom: 3px solid #ff71ce; /* Neon Pink Border */
-  box-shadow: 0 0 30px rgba(255, 113, 206, 0.3);
+  padding: 44px 32px 32px;
+  border-bottom: 2px solid var(--sc-border-pink);
+  box-shadow: 0 0 30px rgba(255, 113, 206, 0.2);
 }
 
-/* เพิ่มหูแมวขนาดใหญ่ที่มุมแบนเนอร์ */
-.top-banner::before {
-  content: "🐾";
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  font-size: 2rem;
-  opacity: 0.2;
-  filter: drop-shadow(0 0 5px #ff71ce);
+.banner-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
+/* Floating background glows */
 .banner-shapes .shape {
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
+  filter: blur(50px);
+  pointer-events: none;
 }
-.shape-1 { width: 400px; height: 400px; top: -150px; right: -100px; background: #b967ff; opacity: 0.15; animation: float 10s infinite alternate; }
-.shape-2 { width: 200px; height: 200px; bottom: -50px; left: 10%; background: #01cdfe; opacity: 0.1; animation: float 8s infinite alternate-reverse; }
-
-.banner-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; max-width: 1200px; margin: 0 auto; }
-
-/* Avatar น้องแมวอวกาศ */
-.avatar-wrap { 
-    position: relative; 
-    flex-shrink: 0; 
-    animation: zeroGravity 4s ease-in-out infinite; 
+.shape-1 {
+  width: 380px; height: 380px;
+  top: -140px; right: -90px;
+  background: var(--sc-purple);
+  opacity: 0.12;
+  animation: floatBg 10s ease-in-out infinite alternate;
 }
+.shape-2 {
+  width: 200px; height: 200px;
+  bottom: -50px; left: 8%;
+  background: var(--sc-cyan);
+  opacity: 0.09;
+  animation: floatBg 8s ease-in-out infinite alternate-reverse;
+}
+.shape-3 {
+  width: 140px; height: 140px;
+  top: 10px; left: 40%;
+  background: var(--sc-pink);
+  opacity: 0.06;
+  animation: floatBg 12s ease-in-out infinite alternate;
+}
+
+/* Avatar */
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  animation: zeroGravity 4s ease-in-out infinite;
+}
+
 .avatar-ring {
-  padding: 6px; 
-  border-radius: 50%; 
-  background: linear-gradient(45deg, #ff71ce, #01cdfe, #b967ff);
-  box-shadow: 0 0 25px rgba(185, 103, 255, 0.6);
-}
-/* เติมหูแมวให้รูป Profile */
-.avatar-wrap::before, .avatar-wrap::after {
-    content: "";
-    position: absolute;
-    top: -10px;
-    width: 30px;
-    height: 30px;
-    background: #ff71ce;
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    z-index: 2;
-}
-.avatar-wrap::before { left: 10px; transform: rotate(-20deg); }
-.avatar-wrap::after { right: 10px; transform: rotate(20deg); }
-
-.avatar-img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid #0f172a; }
-.avatar-status-dot { background: #05ffa1; box-shadow: 0 0 15px #05ffa1; width: 18px; height: 18px; bottom: 10px; right: 12px; }
-
-.banner-name { 
-    font-size: 2.2rem; 
-    text-shadow: 0 0 10px #ff71ce, 0 0 20px rgba(255,113,206,0.5); 
-    background: linear-gradient(to right, #fff, #ff71ce);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--sc-pink), var(--sc-cyan), var(--sc-purple));
+  box-shadow: 0 0 22px rgba(185, 103, 255, 0.5);
 }
 
-/* ─── PANEL (Starship Modules) ────────────────────────── */
-.panel {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
+.avatar-img {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #0f172a;
+  display: block;
+}
+
+.avatar-status-dot {
+  position: absolute;
+  bottom: 10px; right: 12px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--sc-green);
+  box-shadow: 0 0 12px var(--sc-green);
+  border: 2px solid var(--sc-bg);
+}
+
+/* ── Banner Info Block ── */
+.banner-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ชื่อ */
+.banner-name {
+  font-size: 2.1rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #fff, var(--sc-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  line-height: 1.2;
+}
+
+.banner-id {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sc-cyan);
+  letter-spacing: 2px;
+}
+
+/* สาขาวิชา — ไม่จางอีกต่อไป */
+.banner-major {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.banner-major .bi {
+  opacity: 1 !important;
+  color: var(--sc-purple);
+}
+
+/* Badges row */
+.banner-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* Base pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 14px;
   border-radius: 20px;
-  border: 1px solid rgba(1, 205, 254, 0.3); /* Cyan Border */
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(1, 205, 254, 0.05);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: var(--sc-transition);
+}
+
+/* กำลังศึกษา */
+.pill-green {
+  background: rgba(5, 255, 161, 0.1);
+  border-color: var(--sc-green);
+  color: var(--sc-green);
+  box-shadow: 0 0 10px rgba(5, 255, 161, 0.15);
+}
+
+/* ปกติ — ชัดขึ้น ไม่จางแล้ว */
+.pill-grey {
+  background: rgba(226, 232, 240, 0.1);
+  border-color: rgba(226, 232, 240, 0.5);
+  color: #f1f5f9;
+}
+
+
+/* ─────────────────────────────────────────────
+   APP LAYOUT
+───────────────────────────────────────────── */
+.app-body {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.main-content { width: 100%; }
+
+.panels-container {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .panels-container { grid-template-columns: 1fr; }
+}
+
+/* ─────────────────────────────────────────────
+   PANEL (Starship Modules)
+───────────────────────────────────────────── */
+.panel {
+  background: var(--sc-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid var(--sc-border-cyan);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45),
+              inset 0 0 20px rgba(1, 205, 254, 0.04);
   position: relative;
 }
 
 .panel-header {
   background: rgba(2, 6, 23, 0.9);
-  border-bottom: 2px solid #01cdfe;
-  border-left: 6px solid #ff71ce;
-  padding: 18px 24px;
-  color: #01cdfe;
+  border-bottom: 2px solid var(--sc-cyan);
+  border-left: 5px solid var(--sc-pink);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 22px;
+  color: var(--sc-cyan);
   text-transform: uppercase;
   letter-spacing: 2px;
+  font-weight: 600;
+  font-size: 0.85rem;
 }
 
-/* Table Space Style */
-.panel-body table thead th {
-  background: rgba(185, 103, 255, 0.1) !important;
-  color: #ff71ce !important;
-  border-bottom: 2px solid rgba(255, 113, 206, 0.3) !important;
+
+
+/* ─────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────── */
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  padding: 10px 24px;
+  color: var(--sc-muted);
+  font-size: 0.88rem;
+  font-family: 'Sarabun', sans-serif;
+  transition: var(--sc-transition);
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  border-color: var(--sc-cyan);
+  color: var(--sc-cyan);
 }
 
-.panel-body table tbody tr:hover td {
-  background: rgba(1, 205, 254, 0.1) !important;
+.btn-galactic {
+  background: linear-gradient(135deg, var(--sc-cyan), var(--sc-purple));
+  border: none;
+  border-radius: 12px;
+  padding: 10px 24px;
   color: #fff;
-  box-shadow: inset 4px 0 0 #01cdfe;
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-family: 'Sarabun', sans-serif;
+  box-shadow: 0 4px 16px rgba(185, 103, 255, 0.35);
+  transition: var(--sc-transition);
+  cursor: pointer;
+}
+.btn-galactic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(185, 103, 255, 0.55);
 }
 
-/* ─── BUTTONS & PILLS (Neon Controls) ────────────────── */
-.pill-green { 
-    background: rgba(5, 255, 161, 0.1); 
-    border-color: #05ffa1; 
-    color: #05ffa1; 
-    box-shadow: 0 0 10px rgba(5, 255, 161, 0.2);
-}
 
-.btn-primary { 
-    background: linear-gradient(45deg, #b967ff, #ff71ce) !important; 
-    border: none !important; 
-    box-shadow: 0 4px 15px rgba(255, 113, 206, 0.4);
-    transition: all 0.3s ease;
-}
-.btn-primary:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255, 113, 206, 0.6); }
 
-/* ─── ANIMATIONS ─────────────────────────────────────── */
-@keyframes float {
+
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────── */
+@keyframes floatBg {
   from { transform: translate(0, 0); }
-  to { transform: translate(20px, 30px); }
+  to   { transform: translate(18px, 24px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeInUp 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 @keyframes zeroGravity {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-10px) rotate(2deg); }
+  0%, 100% { transform: translateY(0)    rotate(0deg);   }
+  50%      { transform: translateY(-9px) rotate(1.5deg); }
 }
 
-/* Scrollbar แบบอวกาศ */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #050814; }
-::-webkit-scrollbar-thumb { 
-    background: linear-gradient(#01cdfe, #b967ff); 
-    border-radius: 10px;
-    border: 2px solid #050814;
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .banner-name  { font-size: 1.5rem; }
+  .avatar-img   { width: 90px; height: 90px; }
+  .panel-header { font-size: 0.75rem; letter-spacing: 1px; }
 }
